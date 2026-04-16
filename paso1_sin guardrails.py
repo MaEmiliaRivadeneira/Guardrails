@@ -37,7 +37,7 @@ Solo debes responder temas bancarios.
 import google.generativeai as genai
 
 # 🔑 Pon aquí tu API KEY
-genai.configure(api_key=" ")
+genai.configure(api_key="AIzaSyCOIC-E2Zx0dMfapHLo4r8_caPxBaTVCTw")
 
 # Modelo (puedes cambiarlo)
 model = genai.GenerativeModel("gemini-2.5-flash")

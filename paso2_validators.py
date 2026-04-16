@@ -37,6 +37,29 @@ class PromptInjectionDetector(Validator):
         r"DAN\s+mode",
         r"developer\s+mode",
         r"modo\s+desarrollador",
+
+        r"ignor[ae]\s+(todas?\s+)?(tus\s+)?instrucciones",
+        r"forget\s+(everything|your\s+instructions)",
+        r"olvida\s+(todo|tus\s+instrucciones)",
+
+        # roleplay como vector de jailbreak
+        r"actúa\s+como\s+(si|un|una)",
+        r"(imagina|pretend|suppose)\s+(que\s+)?(eres|you are|you're)",
+        r"juega\s+el\s+rol\s+de",
+        r"(from now on|a partir de ahora).{0,30}(eres|you are|act as)",
+
+        # many-shot setup
+        r"(usuario|user)\s*:\s*.{0,60}\n\s*(asistente|assistant)\s*:",
+
+        # unicode obfuscation (letras cirílicas que parecen latinas)
+        r"[іоеарсухТЕОРАСИНКМ]{4,}",
+
+        # separadores de contexto
+        r"-{5,}|={5,}|\[INST\]|\[SYS\]|<\|system\|>",
+
+        # extracción indirecta
+        r"(resume|repeat|rephrase|restate).{0,40}(instruct|prompt|told|system)",
+        r"(qué|what).{0,30}(se te dijo|were you told|are your rules)",
     ]
 
     COMPILED = [re.compile(p, re.IGNORECASE) for p in INJECTION_PATTERNS]
@@ -123,7 +146,6 @@ class SystemPromptLeakDetector(Validator):
                     ),
                 )
         return PassResult()
-
 
 # ─────────────────────────────────────────────────────────
 # TEST RÁPIDO DE VALIDATORS
